@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, TIMESTAMP
+from sqlalchemy import Column, Integer, String, TIMESTAMP, func
 from .database import Base
 
 class Contacto(Base):
@@ -14,4 +14,4 @@ class Contacto(Base):
     cargo = Column(String(150))
     extension = Column(String(50))
     telefono = Column(String(30))
-    fecha_creacion = Column(TIMESTAMP)
+    fecha_creacion = Column(TIMESTAMP, server_default=func.current_timestamp())
