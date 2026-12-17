@@ -1,0 +1,10 @@
+# Crear el entorno:      conda env create -f environment.yml
+# Actualizarlo:          conda env update -f environment.yml --prune
+name: intranet
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt
