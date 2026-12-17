@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Contactos</title>
+    <link rel="stylesheet" href="../static/sty_ind.css" class="dashboard">
+        <header>
+            <h1>Intranet de Contactos</h1>
+        </header>
+
+        <nav class="sidebar">
+            <ul>
+                <li>/Contactos</a></li>
+                <li>#Departamentos</a></li>
+                <li>#Estadísticas</a></li>
+                <li>#Configuración</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <form>
+                <input type="text" name="q" placeholder="Buscar por nombre, departamento, sede..." value="{{ request.query_params.get('q', '') }}">
+                <button type="submit">Buscar</button>
+                <a href="/" class="reset"></a>     
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>Sede</th>
+                        <th>Despacho</th>
+                        <th>Departamento</th>
+                        <th>Cargo</th>
+                        <th>Titulación</th>
+                        <th>Extensión</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contacto in contactos %}
+                    <tr>
+                        <td>{{ contacto.nombre }}</td>
+                        <td>{{ contacto.apellidos }}</td>
+                        <td>{{ contacto.sede }}</td>
+                        <td>{{ contacto.despacho }}</td>
+                        <td>{{ contacto.departamento }}</td>
+                        <td>{{ contacto.cargo }}</td>
+                        <td>{{ contacto.titulacion }}</td>
+                        <td>{{ contacto.extension }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+</html>

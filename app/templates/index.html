@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Directorio de Contactos</title>
+    <link rel="stylesheet" href="../static/sty_ind.css">
+    <link rel="icon" type="image/png" href="../static/img/intranet.png">
+</head>
+<body>
+    <h1>Directorio de Contactos</h1>
+
+    <form method="get">
+        <a href="/">
+            <button type="button" class="reset-button">Volver al menú</button>
+        </a>
+        
+        <div class="filters">
+            <!-- Barra de búsqueda -->
+            <input 
+                type="text" 
+                name="q" 
+                value="{{ q or '' }}"
+                placeholder="Buscar por nombre, departamento..." 
+            />
+            
+            <!-- Filtro por Sede -->
+            <select name="sede">
+                <option value="todas" {% if not sede_seleccionada or sede_seleccionada == 'todas' %}selected{% endif %}>
+                    Todas las sedes
+                </option>
+                {% for sede in sedes %}
+                <option value="{{ sede }}" {% if sede_seleccionada == sede %}selected{% endif %}>
+                    {{ sede }}
+                </option>
+                {% endfor %}
+            </select>
+            
+            <!-- Filtro por PDI/PAS -->
+            <select name="tipo_personal">
+                <option value="todos" {% if not tipo_personal_seleccionado or tipo_personal_seleccionado == 'todos' %}selected{% endif %}>
+                    PDI y PAS
+                </option>
+                <option value="PDI" {% if tipo_personal_seleccionado == 'PDI' %}selected{% endif %}>
+                    Solo PDI
+                </option>
+                <option value="PAS" {% if tipo_personal_seleccionado == 'PAS' %}selected{% endif %}>
+                    Solo PAS
+                </option>
+            </select>
+            
+            <button type="submit">Buscar</button>
+            <a href="/listin">
+                <button type="button" class="reset-button">Limpiar filtros</button>
+            </a>
+        </div>
+    </form>
+
+    {% if q or sede_seleccionada or tipo_personal_seleccionado %}
+    <p>
+        Resultados filtrados
+        {% if q %} por búsqueda: <strong>{{ q }}</strong>{% endif %}
+        {% if sede_seleccionada and sede_seleccionada != 'todas' %} - Sede: <strong>{{ sede_seleccionada }}</strong>{% endif %}
+        {% if tipo_personal_seleccionado and tipo_personal_seleccionado != 'todos' %} - Tipo: <strong>{{ tipo_personal_seleccionado }}</strong>{% endif %}
+    </p>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Tipo</th>
+                <th>Sede</th>
+                <th>Despacho</th>
+                <th>Departamento</th>
+                <th>Cargo</th>
+                <th>Extensión</th>
+                <th>Teléfono</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contacto in contactos %}
+            <tr>
+                <td>{{ contacto.nombre }}</td>
+                <td>{{ contacto.apellidos }}</td>
+                <td>{{ contacto.tipo_personal }}</td>
+                <td>{{ contacto.sede }}</td>
+                <td>{{ contacto.despacho }}</td>
+                <td>{{ contacto.departamento }}</td>
+                <td>{{ contacto.cargo }}</td>
+                <td>{{ contacto.extension }}</td>
+                <td>{{ contacto.telefono or '' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

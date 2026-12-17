@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f4f8 0%, #e1e9f0 100%);
+    color: #2c3e50;
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #1e5a8e;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(30, 90, 142, 0.15);
+    margin-bottom: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 15px;
+}
+
+input[type="text"],
+select {
+    padding: 12px 20px;
+    border: 2px solid #d1e3f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 200px;
+    background: #f8fbfd;
+}
+
+input[type="text"]:focus,
+select:focus {
+    outline: none;
+    border-color: #1e5a8e;
+    box-shadow: 0 0 0 3px rgba(30, 90, 142, 0.1);
+    transform: translateY(-2px);
+    background: white;
+}
+
+input[type="text"]:hover,
+select:hover {
+    border-color: #4a90c9;
+}
+
+select {
+    cursor: pointer;
+    flex: 0.5;
+}
+
+button {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #1e5a8e 0%, #2c7ab8 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(30, 90, 142, 0.3);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #2c7ab8 0%, #3d8fce 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 90, 142, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(30, 90, 142, 0.3);
+}
+
+.reset-button {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+}
+
+.reset-button:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #545b62 100%);
+    box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+}
+
+p {
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #1e5a8e;
+    font-weight: 500;
+    animation: fadeIn 0.5s ease-in;
+}
+
+table {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(30, 90, 142, 0.15);
+    animation: fadeIn 1s ease-in;
+}
+
+thead {
+    background: linear-gradient(135deg, #1e5a8e 0%, #2c7ab8 100%);
+    color: white;
+}
+
+thead th {
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+    animation: fadeInRow 0.5s ease-in;
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fbfd;
+}
+
+tbody tr:hover {
+    background: linear-gradient(to right, #e3f2fd 0%, #bbdefb 100%);
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px rgba(30, 90, 142, 0.1);
+}
+
+tbody td {
+    padding: 15px 18px;
+    font-size: 14px;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover td {
+    color: #1e5a8e;
+}
+
+/* Estilo especial para la columna de Tipo (PDI/PAS) */
+tbody td:nth-child(3) {
+    font-weight: 600;
+    text-align: center;
+}
+
+tbody tr:hover td:nth-child(3) {
+    color: #0d8ecf;
+    font-size: 15px;
+}
+
+/* Animación de entrada escalonada para las filas */
+tbody tr:nth-child(1) { animation-delay: 0.05s; }
+tbody tr:nth-child(2) { animation-delay: 0.1s; }
+tbody tr:nth-child(3) { animation-delay: 0.15s; }
+tbody tr:nth-child(4) { animation-delay: 0.2s; }
+tbody tr:nth-child(5) { animation-delay: 0.25s; }
+tbody tr:nth-child(6) { animation-delay: 0.3s; }
+tbody tr:nth-child(7) { animation-delay: 0.35s; }
+tbody tr:nth-child(8) { animation-delay: 0.4s; }
+tbody tr:nth-child(9) { animation-delay: 0.45s; }
+tbody tr:nth-child(10) { animation-delay: 0.5s; }
+
+/* Efecto de pulsación suave para botones */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 15px rgba(30, 90, 142, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(30, 90, 142, 0.5);
+    }
+    100% {
+        box-shadow: 0 4px 15px rgba(30, 90, 142, 0.3);
+    }
+}
+
+button:not(.reset-button):hover {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .filters {
+        flex-direction: column;
+    }
+    
+    input[type="text"],
+    select,
+    button {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 10px;
+    }
+    
+    tbody tr:hover {
+        transform: scale(1);
+    }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #1e5a8e 0%, #2c7ab8 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #2c7ab8 0%, #3d8fce 100%);
+}

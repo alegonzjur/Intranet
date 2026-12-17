@@ -1,0 +1,270 @@
+/* Estilos del Portal Intranet */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #0B5394 0%, #00A1DF 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Animación de partículas de fondo */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: float 15s infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 50px;
+    animation: fadeInDown 1s ease;
+    z-index: 10;
+}
+
+/* Contenedor del logo */
+.logo-container {
+    background: white;
+    padding: 20px 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: inline-block;
+}
+
+.logo-container img {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+header h1 {
+    font-size: 3em;
+    font-weight: 600;
+    text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+header p {
+    font-size: 1.2em;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.hub-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+    animation: fadeInUp 1s ease;
+    z-index: 10;
+}
+
+.hub-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: #333;
+    border: 2px solid transparent;
+}
+
+.hub-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 161, 223, 0.1), transparent);
+    transition: left 0.6s;
+}
+
+.hub-card:hover::before {
+    left: 100%;
+}
+
+.hub-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    border-color: #00A1DF;
+}
+
+.hub-card:active {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+.icon img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.hub-card:hover .icon {
+    animation: iconBounce 0.6s ease;
+}
+
+@keyframes iconBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.hub-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #0B5394;
+    font-weight: 600;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.hub-card p {
+    color: #666;
+    font-size: 0.95em;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Colores específicos para cada card - Paleta San Juan de Dios */
+.card-1 .icon { color: #00A1DF; }
+.card-2 .icon { color: #0B5394; }
+.card-3 .icon { color: #00AEEF; }
+.card-4 .icon { color: #009FE3; }
+.card-5 .icon { color: #005EB8; }
+.card-6 .icon { color: #0071BC; }
+.card-7 .icon { color: #00A0DF; }
+.card-8 .icon { color: #0B5394; }
+.card-9 .icon { color: #00A1DF; }
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .hub-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+
+    .logo-container img {
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 568px) {
+    .hub-container {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .logo-container {
+        padding: 15px 25px;
+    }
+
+    .logo-container img {
+        max-width: 300px;
+    }
+}
+
+/* Reloj en tiempo real */
+.clock {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 1.2em;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 10px 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}

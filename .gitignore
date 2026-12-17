@@ -1,0 +1,28 @@
+# Credenciales y variables de entorno
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Logs
+logs/
+*.log
+
+# Ficheros de datos importados (listín)
+*.xlsx
+*.xls
+*.csv
+
+# Sistema / editor
+.DS_Store
+Thumbs.db

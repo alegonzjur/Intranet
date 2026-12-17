@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Intranet - Portal Corporativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/sty_hub_v1.css">
+</head>
+<body>
+    <!-- Partículas decorativas -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+
+    <div class="clock" id="clock"></div>
+
+    <header>
+        <div class="logo-container">
+            <img src="../static/img/Logo_FundaciónSanJuandeDios.png" alt="FundacionSJDMadrid">
+        </div>
+        <h1>Portal Intranet</h1>
+        <p>Acceso rápido a todas tus herramientas corporativas</p>
+    </header>
+
+    <div class="hub-container">
+        <a href="/listin" class="hub-card card-1" target="_blank">
+            <div class="icon">📞</div>
+            <h3>Listado de contactos</h3>
+            <p>Directorio de contactos internos</p>
+        </a>
+
+        <a href="/comillas" class="hub-card card-2" target="_blank">
+            <div class="icon">📧</div>
+            <h3>Intranet Comillas</h3>
+            <p>Acceso a la intranet de Comillas</p>
+        </a>
+
+        <a href="/gestor_doc" class="hub-card card-3" target="_blank">
+            <div class="icon">📁</div>
+            <h3>Gestor Documental</h3>
+            <p>Fundación San Juan de Dios</p>
+        </a>
+
+        <a href="/campusvirtual" class="hub-card card-4" target="_blank">
+            <div class="icon">📊</div>
+            <h3>Reserva de Aulas - Bormujos</h3>
+            <p></p>
+        </a>
+
+        <a href="/aturnos" class="hub-card card-5" target="_blank">
+            <div class="icon"><img src="/static/img/aturnos.png" alt="Aturnos"></div>
+            <h3>ATurnos</h3>
+            <p>Horario laboral</p>
+        </a>
+
+        <a href="/portal_empleado" class="hub-card card-6" target="_blank">
+            <div class="icon">👥</div>
+            <h3>Portal del Empleado</h3>
+            <p>Gestión personal y nóminas</p>
+        </a>
+
+        <a href="/esemtia" class="hub-card card-7" target="_blank">
+            <div class="icon"><img src="/static/img/esemtia.png" alt="Esemtia"></div>
+            <h3>Esemtia</h3>
+            <p></p>
+        </a>
+
+        <a href="/oracle" class="hub-card card-8" target="_blank">
+            <div class="icon"><img src="/static/img/oracle.png" alt="Oracle"></div>
+            <h3>Oracle Financials</h3>
+            <p>Gestión financiera</p>
+        </a>
+
+        <a href="/noticias" class="hub-card card-9" target="_blank">
+            <div class="icon"><img src="../static/img/intranet_noticias.png" alt="UltimasNoticias"><!-- 📰 --></div>
+            <h3>Noticias Internas</h3>
+            <p>Comunicados y novedades</p>
+        </a>
+        <a href="/entrevistas" class="hub-card card-9" target="_blank">
+            <div class="icon">📰</div>
+            <h3>Entrevistas</h3>
+            <p> Sistema de gestión de entrevistas</p>
+        </a>
+        <a href="/flexoh" class="hub-card card-9" target="_blank">
+            <div class="icon"><img src="../static/img/logo-flexo.jpg" alt="Flexoh"><!-- 📰 --></div>
+            <h3>Flexoh</h3>
+            <p>Plataforma de retribución flexible</p>
+        </a>
+        <a href="/controlformacion" class="hub-card card-4" target="_blank">
+            <div class="icon">✅</div>
+            <h3>Control de Formación</h3>
+            <p></p>
+        </a>
+    </div>
+
+    <script src="static/scripts.js"></script>
+</body>
+</html>
