@@ -282,7 +282,30 @@
     font-weight: 600;
 }
 
+/* ---------- Eliminar ---------- */
+.admin-dialog .admin-peligro {
+    background: #b3261e;
+    box-shadow: none;
+}
+.admin-dialog .admin-peligro:hover {
+    background: #8c1d18;
+}
+.admin-dialog button:focus-visible {
+    outline: 3px solid #f0a500;
+    outline-offset: 2px;
+}
+
 /* ---------- Excel ---------- */
+.admin-pasos {
+    margin: 0 0 15px 20px;
+    color: #4a6075;
+}
+.admin-pasos li {
+    margin-bottom: 15px;
+}
+.admin-pasos .admin-botones {
+    margin-top: 8px;
+}
 .admin-resumen {
     font-weight: 600;
     color: #1e5a8e;
@@ -291,6 +314,15 @@
 #ignoradas-excel {
     color: #a12622;
     margin: 0 0 15px 20px;
+    font-size: 14px;
+}
+#nuevos-excel {
+    margin: 0 0 15px;
+    padding: 8px 12px 8px 30px;
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid #d1e3f0;
+    border-radius: 8px;
     font-size: 14px;
 }
 .admin-conflicto {

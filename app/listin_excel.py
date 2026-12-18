@@ -67,7 +67,8 @@ def _quitar_punto_cero(texto: str) -> str:
 
 def leer_excel(contenido: bytes) -> Lectura:
     try:
-        df = pd.read_excel(BytesIO(contenido), dtype=str)
+        # keep_default_na=False: textos como "N/A" se conservan, no se toman por vacíos
+        df = pd.read_excel(BytesIO(contenido), dtype=str, keep_default_na=False, na_values=[""])
     except Exception as exc:
         raise ErrorExcel("No se pudo leer el fichero Excel") from exc
 

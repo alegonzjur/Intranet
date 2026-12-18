@@ -36,7 +36,21 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(rutas_gestion.router)
 
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+
+class Estaticos(StaticFiles):
+    """Ficheros estáticos que el navegador revalida siempre.
+
+    Sin Cache-Control, el navegador puede usar durante horas un JavaScript
+    antiguo con el HTML nuevo tras actualizar la aplicación.
+    """
+
+    def file_response(self, *args, **kwargs):
+        respuesta = super().file_response(*args, **kwargs)
+        respuesta.headers["Cache-Control"] = "no-cache"
+        return respuesta
+
+
+app.mount("/static", Estaticos(directory="app/static"), name="static")
 templates = Jinja2Templates(directory="app/templates")
 
 

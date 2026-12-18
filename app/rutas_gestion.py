@@ -1,14 +1,18 @@
 """Rutas JSON para gestionar el listín desde /listin. Todas exigen sesión de administración."""
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
+from datetime import date
+
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile
 from sqlalchemy.orm import Session
 
 from . import auth, gestion, models, schemas
 from .database import SessionLocal
 from .listin_excel import ErrorExcel, leer_excel
+from .listin_excel_salida import generar_excel
 from .normalizacion import campos_distintos, coincide_busqueda, normalizar
 
 TAMANO_MAXIMO_EXCEL = 5 * 1024 * 1024
+TIPO_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 def get_db():
@@ -71,6 +75,28 @@ def editar(contacto_id: int, datos: schemas.ContactoCreate, db: Session = Depend
     except gestion.Repetido:
         raise HTTPException(409, "El contacto está repetido")
     return {"contacto": contacto, "cambiado": cambiado}
+
+
+@router.delete("/contactos/{contacto_id}", status_code=204)
+def eliminar(contacto_id: int, db: Session = Depends(get_db)):
+    try:
+        gestion.eliminar(db, contacto_id)
+    except gestion.NoEncontrado:
+        raise HTTPException(404, "El contacto ya no existe")
+
+
+@router.get("/listin/excel/descargar")
+def descargar_excel(db: Session = Depends(get_db)):
+    contactos = db.query(models.Contacto).order_by(models.Contacto.id).all()
+    nombre = f"listin_{date.today().isoformat()}.xlsx"
+    return Response(
+        generar_excel(contactos),
+        media_type=TIPO_XLSX,
+        headers={
+            "Content-Disposition": f'attachment; filename="{nombre}"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 @router.post("/listin/excel/analizar", response_model=schemas.AnalisisExcel)

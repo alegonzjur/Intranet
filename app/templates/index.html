@@ -135,11 +135,12 @@
             <button type="button" role="tab" data-pestana="nuevo">Nuevo contacto</button>
             <button type="button" role="tab" data-pestana="excel">Cargar Excel</button>
             <button type="button" role="tab" data-pestana="editar">Editar contacto</button>
+            <button type="button" role="tab" data-pestana="eliminar">Eliminar contacto</button>
         </div>
 
         <div class="admin-error" id="msg-gestion" hidden></div>
 
-        <!-- Alta y edición comparten formulario -->
+        <!-- Alta y edición comparten formulario; edición y borrado, la búsqueda -->
         <section id="panel-contacto">
             <div id="zona-busqueda">
                 <label>Buscar contacto
@@ -175,17 +176,36 @@
 
         <!-- Carga desde Excel -->
         <section id="panel-excel" hidden>
+            <ol class="admin-pasos">
+                <li>
+                    Descarga el listín actual.
+                    <div class="admin-botones">
+                        <button type="button" id="btn-descargar-excel">Descargar Excel</button>
+                    </div>
+                </li>
+                <li>
+                    Edita la pestaña «Completo» y guarda el fichero.
+                    Es la única que se carga; las pestañas por sede son solo de consulta.
+                </li>
+                <li>
+                    Súbelo con los cambios. Solo .xlsx, máximo 5 MB.
+                    <div class="admin-botones">
+                        <input type="file" id="fichero-excel" accept=".xlsx">
+                        <button type="button" id="btn-analizar">Analizar</button>
+                    </div>
+                </li>
+            </ol>
             <p class="admin-ayuda">
-                Columnas: Nombre, Apellidos, Tipo, Sede, Despacho, Departamento, Cargo, Extensión, Teléfono.
-                Solo .xlsx, máximo 5 MB.
+                Columnas: Nombre, Apellidos, Tipo, Sede, Departamento, Cargo, Despacho, Teléfono, Extensión.
+                Quitar una fila del Excel no borra el contacto del listín: usa «Eliminar contacto».
             </p>
-            <div class="admin-botones">
-                <input type="file" id="fichero-excel" accept=".xlsx">
-                <button type="button" id="btn-analizar">Analizar</button>
-            </div>
             <div id="resultado-excel" hidden>
                 <div id="resumen-excel" class="admin-resumen"></div>
                 <ul id="ignoradas-excel"></ul>
+                <div id="zona-nuevos-excel">
+                    <h4>Se añadirán como nuevos</h4>
+                    <ul id="nuevos-excel" tabindex="0"></ul>
+                </div>
                 <div id="conflictos-excel"></div>
                 <div class="admin-botones">
                     <button type="button" id="btn-confirmar-excel">Confirmar carga</button>
@@ -194,7 +214,7 @@
         </section>
     </dialog>
 
-    <!-- Avisos (mismo nombre, examinar contacto) -->
+    <!-- Avisos (mismo nombre, examinar contacto, eliminar) -->
     <dialog id="dlg-aviso" class="admin-dialog">
         <div id="aviso-texto" class="admin-aviso-texto"></div>
         <div id="aviso-detalle"></div>

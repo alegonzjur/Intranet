@@ -1,4 +1,4 @@
-// Gestión del listín desde /listin: alta, edición y carga desde Excel.
+// Gestión del listín desde /listin: alta, edición, borrado y carga desde Excel.
 // Diseño: docs/superpowers/specs/2026-12-17-gestion-listin-design.md
 //
 // Todo el texto que viene de la base de datos se inserta con textContent.
@@ -96,6 +96,13 @@
     // petición, para no perder lo que se estaba haciendo.
     // ------------------------------------------------------------------
 
+    async function pedir(url, opciones) {
+        const respuesta = await fetch(url, opciones);
+        if (respuesta.status !== 401) return respuesta;
+        await pedirLogin();
+        return fetch(url, opciones);
+    }
+
     async function api(metodo, url, cuerpo) {
         const opciones = { method: metodo, credentials: "same-origin", headers: {} };
         if (cuerpo instanceof FormData) {
@@ -104,11 +111,7 @@
             opciones.headers["Content-Type"] = "application/json";
             opciones.body = JSON.stringify(cuerpo);
         }
-        let respuesta = await fetch(url, opciones);
-        if (respuesta.status === 401) {
-            await pedirLogin();
-            respuesta = await fetch(url, opciones);
-        }
+        const respuesta = await pedir(url, opciones);
         let datos = null;
         try { datos = await respuesta.json(); } catch (_) { /* respuesta sin JSON */ }
         return { ok: respuesta.ok, status: respuesta.status, datos };
@@ -168,6 +171,7 @@
 
     let modo = "alta";        // "alta" | "edicion"
     let idEdicion = null;
+    let pestanaActual = "nuevo";
 
     function abrirGestion() {
         cambiarPestana("nuevo");
@@ -175,6 +179,8 @@
     }
 
     function cambiarPestana(pestana) {
+        pestanaActual = pestana;
+        clearTimeout(temporizadorBusqueda);
         limpiarMensaje();
         document.querySelectorAll(".admin-pestanas [data-pestana]").forEach((boton) => {
             const activa = boton.dataset.pestana === pestana;
@@ -183,10 +189,10 @@
         });
         $("panel-contacto").hidden = pestana === "excel";
         $("panel-excel").hidden = pestana !== "excel";
-        $("zona-busqueda").hidden = pestana !== "editar";
+        $("zona-busqueda").hidden = pestana !== "editar" && pestana !== "eliminar";
         if (pestana === "nuevo") {
             prepararAlta();
-        } else if (pestana === "editar") {
+        } else if (pestana === "editar" || pestana === "eliminar") {
             $("form-contacto").hidden = true;
             $("buscar-edicion").value = "";
             $("resultados-edicion").replaceChildren();
@@ -374,28 +380,31 @@
     }
 
     // ------------------------------------------------------------------
-    // Editar: búsqueda y selección
+    // Editar y eliminar: búsqueda y selección
     // ------------------------------------------------------------------
 
     let temporizadorBusqueda = null;
 
     $("buscar-edicion").addEventListener("input", () => {
         clearTimeout(temporizadorBusqueda);
-        temporizadorBusqueda = setTimeout(buscarParaEditar, 300);
+        temporizadorBusqueda = setTimeout(buscarContactos, 300);
     });
 
-    async function buscarParaEditar() {
+    async function buscarContactos() {
+        const pestana = pestanaActual;
         const q = $("buscar-edicion").value.trim();
         const lista = $("resultados-edicion");
         if (!q) return lista.replaceChildren();
         let r;
         try { r = await api("GET", `/api/contactos/buscar?q=${encodeURIComponent(q)}`); } catch (_) { return; }
+        // Respuesta atrasada: ya se busca otra cosa o se ha cambiado de pestaña
+        if (pestana !== pestanaActual || q !== $("buscar-edicion").value.trim()) return;
         if (!r.ok) return mostrarError(textoError(r.datos));
         if (r.datos.length === 0) return lista.replaceChildren(el("li", { class: "admin-vacio" }, "Sin resultados"));
         lista.replaceChildren(...r.datos.map((c) => el("li", {}, el("button", {
             type: "button",
             class: "admin-resultado",
-            onclick: () => elegirParaEditar(c),
+            onclick: () => (pestana === "eliminar" ? confirmarEliminar(c) : elegirParaEditar(c)),
         }, [c.nombre, " ", c.apellidos, " · ", c.sede || "sin sede", " · ", c.despacho || "sin despacho"]))));
     }
 
@@ -413,10 +422,74 @@
     $("btn-cancelar-edicion").addEventListener("click", () => cambiarPestana("editar"));
 
     // ------------------------------------------------------------------
+    // Eliminar
+    // ------------------------------------------------------------------
+
+    function confirmarEliminar(contacto) {
+        limpiarMensaje();
+        const cancelar = boton("Cancelar", cerrarAviso, "reset-button");
+        const eliminar = boton("Eliminar", () => eliminarContacto(contacto, eliminar), "admin-peligro");
+        abrirAviso(
+            `¿Eliminar a ${contacto.nombre} ${contacto.apellidos}?`,
+            [
+                el("p", {}, "Esta acción no se puede deshacer."),
+                el("table", { class: "admin-tabla" }, el("tbody", {}, CAMPOS.map((c) => el("tr", {}, [
+                    el("th", { scope: "row" }, ETIQUETAS[c]),
+                    el("td", {}, contacto[c] || "—"),
+                ])))),
+            ],
+            [cancelar, eliminar],
+        );
+        cancelar.focus(); // un Intro accidental no debe borrar
+    }
+
+    async function eliminarContacto(contacto, botonEliminar) {
+        botonEliminar.disabled = true;
+        try {
+            const r = await api("DELETE", `/api/contactos/${contacto.id}`);
+            if (r.ok) return exito("Contacto eliminado correctamente");
+            cerrarAviso();
+            if (r.status === 404) await buscarContactos();
+            mostrarError(textoError(r.datos));
+        } catch (error) {
+            // Si se cancela el login, la confirmación sigue abierta
+            if (error.message !== "login cancelado") {
+                cerrarAviso();
+                mostrarError("No se pudo conectar con el servidor. Inténtalo de nuevo.");
+            }
+        } finally {
+            botonEliminar.disabled = false;
+        }
+    }
+
+    // ------------------------------------------------------------------
     // Cargar Excel
     // ------------------------------------------------------------------
 
     let analisis = null;
+
+    $("btn-descargar-excel").addEventListener("click", async () => {
+        limpiarMensaje();
+        $("btn-descargar-excel").disabled = true;
+        try {
+            const respuesta = await pedir("/api/listin/excel/descargar", { credentials: "same-origin" });
+            if (!respuesta.ok) return mostrarError("No se pudo descargar el Excel. Inténtalo de nuevo.");
+            const nombre = /filename="([^"]+)"/.exec(respuesta.headers.get("Content-Disposition") || "");
+            const url = URL.createObjectURL(await respuesta.blob());
+            const enlace = el("a", { href: url, download: nombre ? nombre[1] : "listin.xlsx" });
+            document.body.append(enlace);
+            enlace.click();
+            enlace.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        } catch (error) {
+            // Si se cancela el login no hay nada que avisar
+            if (error.message !== "login cancelado") {
+                mostrarError("No se pudo descargar el Excel. Inténtalo de nuevo.");
+            }
+        } finally {
+            $("btn-descargar-excel").disabled = false;
+        }
+    });
 
     $("btn-analizar").addEventListener("click", async () => {
         limpiarMensaje();
@@ -445,6 +518,9 @@
             `${conflictos.length} con cambios · ${ignoradas.length} filas ignoradas`;
         $("ignoradas-excel").replaceChildren(
             ...ignoradas.map((i) => el("li", {}, `Fila ${i.fila}: ${i.motivo}`)));
+        $("zona-nuevos-excel").hidden = nuevos.length === 0;
+        $("nuevos-excel").replaceChildren(
+            ...nuevos.map((c) => el("li", {}, `${c.nombre} ${c.apellidos} · ${c.sede || "sin sede"}`)));
         $("conflictos-excel").replaceChildren(...conflictos.map(pintarConflicto));
         const hayAlgo = nuevos.length > 0 || conflictos.length > 0;
         $("btn-confirmar-excel").disabled = !hayAlgo;

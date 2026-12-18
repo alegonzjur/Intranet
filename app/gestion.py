@@ -1,4 +1,4 @@
-"""Alta, edición y carga desde Excel de contactos, con detección de duplicados.
+"""Alta, edición, borrado y carga desde Excel de contactos, con detección de duplicados.
 
 Dos niveles de coincidencia (ver docs/superpowers/specs/2026-12-17-gestion-listin-design.md):
 - mismo nombre: coinciden nombre y apellidos. Solo se avisa.
@@ -82,6 +82,14 @@ def editar(db: Session, contacto_id: int, datos: Any) -> tuple[Contacto, bool]:
     db.commit()
     db.refresh(actual)
     return actual, True
+
+
+def eliminar(db: Session, contacto_id: int) -> None:
+    """Borra el contacto definitivamente."""
+    borrados = db.query(Contacto).filter(Contacto.id == contacto_id).delete()
+    db.commit()
+    if not borrados:
+        raise NoEncontrado(contacto_id)
 
 
 def analizar_excel(db: Session, filas: Iterable[FilaExcel]) -> dict:
