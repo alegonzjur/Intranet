@@ -1,0 +1,330 @@
+/* Gestión del listín: ventanas, pestañas y avisos.
+   sty_ind.css da estilos globales a form, p, table, input y select;
+   aquí se neutralizan dentro de las ventanas. */
+
+/* ---------- Mensaje tras recargar ---------- */
+#mensaje {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in;
+}
+#mensaje.ok {
+    background: #e6f4ea;
+    color: #1e6b34;
+    border: 1px solid #b7dfc2;
+}
+#mensaje.error {
+    background: #fdecea;
+    color: #a12622;
+    border: 1px solid #f5c2bf;
+}
+
+/* ---------- Ventanas ---------- */
+.admin-dialog {
+    border: none;
+    border-radius: 15px;
+    padding: 25px 30px;
+    max-width: 480px;
+    width: calc(100% - 40px);
+    color: #2c3e50;
+    box-shadow: 0 20px 60px rgba(30, 90, 142, 0.35);
+}
+.admin-dialog-grande {
+    max-width: 1100px;
+    max-height: calc(100vh - 40px);
+}
+.admin-dialog::backdrop {
+    background: rgba(20, 40, 60, 0.45);
+}
+#dlg-aviso {
+    max-width: 1000px;
+}
+
+.admin-dialog h2 {
+    color: #1e5a8e;
+    font-size: 1.4em;
+    margin: 0;
+}
+.admin-dialog h3 {
+    color: #1e5a8e;
+    margin: 0 0 15px;
+}
+.admin-dialog h4 {
+    margin: 0 0 8px;
+    color: #1e5a8e;
+}
+
+/* Neutralizar estilos globales de sty_ind.css */
+.admin-dialog form,
+.admin-form {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    animation: none;
+    border-radius: 0;
+}
+.admin-dialog p {
+    background: none;
+    padding: 0;
+    margin: 0 0 12px;
+    text-align: left;
+    font-weight: normal;
+    color: #4a6075;
+    animation: none;
+}
+.admin-dialog input[type="text"],
+.admin-dialog input[type="password"],
+.admin-dialog select {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 15px;
+    border: 2px solid #d1e3f0;
+    border-radius: 8px;
+    background: #f8fbfd;
+    flex: none;
+}
+.admin-dialog input:focus,
+.admin-dialog select:focus {
+    transform: none;
+    outline: none;
+    border-color: #1e5a8e;
+}
+.admin-dialog button {
+    padding: 9px 18px;
+    font-size: 15px;
+    animation: none !important;
+}
+.admin-dialog button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.admin-dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ---------- Cabecera y pestañas ---------- */
+.admin-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+.admin-cabecera > div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.admin-cabecera a {
+    color: #1e5a8e;
+    font-size: 14px;
+}
+
+.admin-pestanas {
+    display: flex;
+    gap: 5px;
+    border-bottom: 2px solid #d1e3f0;
+    margin-bottom: 20px;
+}
+.admin-dialog .admin-pestanas button {
+    background: none;
+    color: #1e5a8e;
+    box-shadow: none;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+.admin-dialog .admin-pestanas button:hover {
+    background: #eef5fb;
+    transform: none;
+}
+.admin-dialog .admin-pestanas button.activa {
+    border-bottom-color: #1e5a8e;
+    background: #eef5fb;
+}
+
+/* ---------- Formulario ---------- */
+.admin-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.admin-botones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* ---------- Mensajes dentro de la ventana ---------- */
+.admin-error,
+.admin-info {
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 0 0 15px;
+    font-weight: 600;
+}
+.admin-error {
+    background: #fdecea;
+    color: #a12622;
+    border: 1px solid #f5c2bf;
+}
+.admin-info {
+    background: #eef5fb;
+    color: #1e5a8e;
+    border: 1px solid #d1e3f0;
+}
+.admin-aviso-texto {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* ---------- Búsqueda para editar ---------- */
+#zona-busqueda {
+    margin-bottom: 20px;
+}
+#resultados-edicion {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+.admin-dialog .admin-resultado {
+    width: 100%;
+    text-align: left;
+    background: #f8fbfd;
+    color: #2c3e50;
+    box-shadow: none;
+    border: 1px solid #d1e3f0;
+    margin-bottom: 4px;
+    font-weight: normal;
+}
+.admin-dialog .admin-resultado:hover {
+    background: #eef5fb;
+    transform: none;
+}
+.admin-vacio {
+    color: #6c7a89;
+    padding: 8px;
+}
+
+/* ---------- Tablas dentro de las ventanas ---------- */
+.admin-tabla-scroll {
+    overflow-x: auto;
+    margin-bottom: 10px;
+}
+.admin-dialog table.admin-tabla {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-collapse: collapse;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 13px;
+    animation: none;
+}
+.admin-dialog .admin-tabla thead {
+    background: #eef5fb;
+}
+.admin-dialog .admin-tabla th,
+.admin-dialog .admin-tabla td {
+    padding: 6px 8px;
+    border: 1px solid #d1e3f0;
+    color: #2c3e50;
+    text-align: left;
+    font-weight: normal;
+    white-space: nowrap;
+}
+.admin-dialog .admin-tabla thead th,
+.admin-dialog .admin-tabla tbody th {
+    font-weight: 600;
+    background: #eef5fb;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.admin-dialog .admin-tabla tbody tr {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+.admin-dialog .admin-tabla tbody tr:hover,
+.admin-dialog .admin-tabla tbody tr:hover td {
+    transform: none;
+    background: inherit;
+    color: inherit;
+}
+.admin-dialog .admin-fila-nueva td {
+    background: #f6fbff;
+}
+.admin-dialog .admin-fila-destino th {
+    color: #1e5a8e;
+}
+.admin-dialog .admin-tabla td.cambio {
+    background: #fff4c2;
+    font-weight: 600;
+}
+
+/* ---------- Excel ---------- */
+.admin-resumen {
+    font-weight: 600;
+    color: #1e5a8e;
+    margin: 20px 0 10px;
+}
+#ignoradas-excel {
+    color: #a12622;
+    margin: 0 0 15px 20px;
+    font-size: 14px;
+}
+.admin-conflicto {
+    border: 1px solid #d1e3f0;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+}
+.admin-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+}
+.admin-dialog label.admin-opcion {
+    flex-direction: row;
+    align-items: center;
+    font-weight: normal;
+}
+.admin-dialog label.admin-opcion select {
+    width: auto;
+}
+
+/* El atributo hidden siempre gana a los display de arriba */
+.admin-dialog [hidden],
+#mensaje[hidden] {
+    display: none !important;
+}
+
+.admin-nota {
+    background: #eef5fb;
+    color: #1e5a8e;
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}

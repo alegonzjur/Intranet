@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <title>Directorio de Contactos</title>
     <link rel="stylesheet" href="../static/sty_ind.css">
+    <link rel="stylesheet" href="../static/listin_admin.css">
     <link rel="icon" type="image/png" href="../static/img/intranet.png">
 </head>
 <body>
     <h1>Directorio de Contactos</h1>
+
+    <div id="mensaje" role="status" hidden></div>
 
     <form method="get">
         <a href="/">
@@ -52,6 +55,7 @@
             <a href="/listin">
                 <button type="button" class="reset-button">Limpiar filtros</button>
             </a>
+            <button type="button" id="btn-actualizar">Actualizar contactos</button>
         </div>
     </form>
 
@@ -94,5 +98,109 @@
             {% endfor %}
         </tbody>
     </table>
+
+    <!-- ===================== Gestión del listín ===================== -->
+    <datalist id="lista-sedes">
+        {% for sede in sedes %}
+        <option value="{{ sede }}">
+        {% endfor %}
+    </datalist>
+
+    <!-- Contraseña de administración -->
+    <dialog id="dlg-login" class="admin-dialog">
+        <form id="form-login" class="admin-form">
+            <h2>Acceso de administración</h2>
+            <label>Contraseña
+                <input type="password" id="login-password" autocomplete="current-password" required>
+            </label>
+            <div class="admin-error" id="login-error" hidden></div>
+            <div class="admin-botones">
+                <button type="submit">Entrar</button>
+                <button type="button" class="reset-button" id="login-cancelar">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Ventana principal de gestión -->
+    <dialog id="dlg-gestion" class="admin-dialog admin-dialog-grande">
+        <div class="admin-cabecera">
+            <h2>Actualizar contactos</h2>
+            <div>
+                <a href="#" id="btn-logout">Cerrar sesión de administración</a>
+                <button type="button" class="reset-button" id="btn-cerrar-gestion">Cerrar</button>
+            </div>
+        </div>
+
+        <div class="admin-pestanas" role="tablist">
+            <button type="button" role="tab" data-pestana="nuevo">Nuevo contacto</button>
+            <button type="button" role="tab" data-pestana="excel">Cargar Excel</button>
+            <button type="button" role="tab" data-pestana="editar">Editar contacto</button>
+        </div>
+
+        <div class="admin-error" id="msg-gestion" hidden></div>
+
+        <!-- Alta y edición comparten formulario -->
+        <section id="panel-contacto">
+            <div id="zona-busqueda">
+                <label>Buscar contacto
+                    <input type="text" id="buscar-edicion" placeholder="Nombre, apellidos o departamento" autocomplete="off">
+                </label>
+                <ul id="resultados-edicion"></ul>
+            </div>
+
+            <form id="form-contacto" class="admin-form">
+                <h3 id="titulo-formulario">Nuevo contacto</h3>
+                <div class="admin-campos">
+                    <label>Nombre *<input type="text" name="nombre" maxlength="100" required></label>
+                    <label>Apellidos *<input type="text" name="apellidos" maxlength="150" required></label>
+                    <label>Tipo *
+                        <select name="tipo_personal" required>
+                            <option value="PDI">PDI</option>
+                            <option value="PAS">PAS</option>
+                        </select>
+                    </label>
+                    <label>Sede<input type="text" name="sede" maxlength="100" list="lista-sedes"></label>
+                    <label>Despacho<input type="text" name="despacho" maxlength="50"></label>
+                    <label>Departamento<input type="text" name="departamento" maxlength="150"></label>
+                    <label>Cargo<input type="text" name="cargo" maxlength="150"></label>
+                    <label>Extensión<input type="text" name="extension" maxlength="50"></label>
+                    <label>Teléfono<input type="text" name="telefono" maxlength="30"></label>
+                </div>
+                <div class="admin-botones">
+                    <button type="submit" id="btn-guardar">Guardar</button>
+                    <button type="button" class="reset-button" id="btn-cancelar-edicion" hidden>Cancelar edición</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Carga desde Excel -->
+        <section id="panel-excel" hidden>
+            <p class="admin-ayuda">
+                Columnas: Nombre, Apellidos, Tipo, Sede, Despacho, Departamento, Cargo, Extensión, Teléfono.
+                Solo .xlsx, máximo 5 MB.
+            </p>
+            <div class="admin-botones">
+                <input type="file" id="fichero-excel" accept=".xlsx">
+                <button type="button" id="btn-analizar">Analizar</button>
+            </div>
+            <div id="resultado-excel" hidden>
+                <div id="resumen-excel" class="admin-resumen"></div>
+                <ul id="ignoradas-excel"></ul>
+                <div id="conflictos-excel"></div>
+                <div class="admin-botones">
+                    <button type="button" id="btn-confirmar-excel">Confirmar carga</button>
+                </div>
+            </div>
+        </section>
+    </dialog>
+
+    <!-- Avisos (mismo nombre, examinar contacto) -->
+    <dialog id="dlg-aviso" class="admin-dialog">
+        <div id="aviso-texto" class="admin-aviso-texto"></div>
+        <div id="aviso-detalle"></div>
+        <div id="aviso-botones" class="admin-botones"></div>
+    </dialog>
+
+    <script src="../static/listin_admin.js"></script>
 </body>
 </html>
